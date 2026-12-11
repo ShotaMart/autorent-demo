@@ -1,0 +1,112 @@
+[
+  {
+    "id": 0,
+    "model": "Kia Picanto",
+    "file": "assets/car-0.jpg",
+    "title": "File:2021 KIA Picanto X-Line S - 998cc 1.0 (65PS) Petrol - Lime Light Metallic - 10-2024, Front.jpg",
+    "author": "Harvey Bold",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:2021_KIA_Picanto_X-Line_S_-_998cc_1.0_(65PS)_Petrol_-_Lime_Light_Metallic_-_10-2024,_Front.jpg",
+    "modification": "Resized thumbnail; displayed with CSS object-fit crop."
+  },
+  {
+    "id": 1,
+    "model": "Toyota Yaris",
+    "file": "assets/car-1.jpg",
+    "title": "File:Toyota Yaris Hybrid (XP210) 1X7A0366.jpg",
+    "author": "Alexander Migl",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Toyota_Yaris_Hybrid_(XP210)_1X7A0366.jpg",
+    "modification": "Resized thumbnail; displayed with CSS object-fit crop."
+  },
+  {
+    "id": 2,
+    "model": "Toyota Corolla",
+    "file": "assets/car-2.jpg",
+    "title": "File:Toyota Corolla E180 sedan China 2015-04-20.jpg",
+    "author": "Navigator84",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Toyota_Corolla_E180_sedan_China_2015-04-20.jpg",
+    "modification": "Resized thumbnail; displayed with CSS object-fit crop."
+  },
+  {
+    "id": 3,
+    "model": "Toyota Prius",
+    "file": "assets/car-3.jpg",
+    "title": "File:2023 Denver Auto Show Toyota Prius front quarter.jpg",
+    "author": "Corqe",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:2023_Denver_Auto_Show_Toyota_Prius_front_quarter.jpg",
+    "modification": "Resized thumbnail; displayed with CSS object-fit crop."
+  },
+  {
+    "id": 4,
+    "model": "Tesla Model 3",
+    "file": "assets/car-4.jpg",
+    "title": "File:Tesla Model 3 black (1).jpg",
+    "author": "Damian B Oh",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tesla_Model_3_black_(1).jpg",
+    "modification": "Resized thumbnail; displayed with CSS object-fit crop."
+  },
+  {
+    "id": 5,
+    "model": "Hyundai Tucson",
+    "file": "assets/car-5.jpg",
+    "title": "File:0 Hyundai Tucson (LM) 3.jpg",
+    "author": "Benespit",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:0_Hyundai_Tucson_(LM)_3.jpg",
+    "modification": "Resized thumbnail; displayed with CSS object-fit crop."
+  },
+  {
+    "id": 6,
+    "model": "Toyota Land Cruiser",
+    "file": "assets/car-6.jpg",
+    "title": "File:Toyota Land Cruiser J100 Sanming 02 2023-06-16.jpg",
+    "author": "JamesYoung8167",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Toyota_Land_Cruiser_J100_Sanming_02_2023-06-16.jpg",
+    "modification": "Resized thumbnail; displayed with CSS object-fit crop."
+  },
+  {
+    "id": 7,
+    "model": "Mercedes-Benz Vito",
+    "file": "assets/car-7.jpg",
+    "title": "File:2006 Mercedes-Benz Vito 111 CDi Compact 2.1 Front.jpg",
+    "author": "Vauxford",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2006_Mercedes-Benz_Vito_111_CDi_Compact_2.1_Front.jpg",
+    "modification": "Resized thumbnail; displayed with CSS object-fit crop."
+  },
+  {
+    "id": 8,
+    "model": "Ford Mustang Convertible",
+    "file": "assets/car-8.jpg",
+    "title": "File:11 Ford Mustang Convertible GT.jpg",
+    "author": "HJUdall",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:11_Ford_Mustang_Convertible_GT.jpg",
+    "modification": "Resized thumbnail; displayed with CSS object-fit crop."
+  },
+  {
+    "id": 9,
+    "model": "Toyota Hilux",
+    "file": "assets/car-9.jpg",
+    "title": "File:2022 Toyota Hilux 2.4 FX, front left.jpg",
+    "author": "Ethan Llamas",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2022_Toyota_Hilux_2.4_FX,_front_left.jpg",
+    "modification": "Resized thumbnail; displayed with CSS object-fit crop."
+  }
+]
