@@ -1,11 +1,24 @@
+const identityCache=new Map();
+async function verifiedIdentity(request){
+ const authorization=request.headers.get('authorization')||'';if(!authorization.startsWith('Bearer '))return null;
+ const cached=identityCache.get(authorization);if(cached&&cached.until>Date.now())return cached.user;
+ try{const r=await fetch(AUTH_CONFIG.url+'/auth/v1/user',{headers:{apikey:AUTH_CONFIG.key,Authorization:authorization},signal:AbortSignal.timeout(8000)});if(!r.ok)return null;const u=await r.json();if(!u.id||!(u.app_metadata?.providers||[]).includes('google'))return null;const safe={id:u.id,name:String(u.user_metadata?.full_name||u.user_metadata?.name||'Google მომხმარებელი').slice(0,80),email:u.email||''};if(identityCache.size>500)identityCache.clear();identityCache.set(authorization,{until:Date.now()+20000,user:safe});return safe}catch{return null}
+}
 const json=(data,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'no-store'}});
 const hash=async s=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s))),v=>v.toString(16).padStart(2,'0')).join('');
 async function api(request,env){
  const u=new URL(request.url),path=u.pathname,db=env.DB,admin=request.headers.get('x-demo-admin')==='uta',now=Date.now();
+ const identity=await verifiedIdentity(request);if(request.headers.has('authorization')&&!identity)return json({error:'შესვლის სესია დასრულდა. ხელახლა შედით Google-ით.'},401);
+ if(path==='/api/auth/me')return identity?json({user:identity}):json({error:'შესვლა საჭიროა.'},401);
  if(!db)return json({error:'ჩათის საცავი დროებით მიუწვდომელია.'},503);
  const origin=request.headers.get('origin');if(origin&&origin!==u.origin)return json({error:'Origin rejected'},403);
  let data={};if(request.method==='POST'){if(Number(request.headers.get('content-length'))>10000)return json({error:'შეტყობინება ზედმეტად დიდია.'},413);try{const text=await request.text();if(text.length>10000)return json({error:'შეტყობინება ზედმეტად დიდია.'},413);data=JSON.parse(text)}catch{return json({error:'არასწორი მოთხოვნა.'},400)}}
  if(path==='/api/chat/session'&&request.method==='POST'){
+  if(identity){
+   const id=crypto.randomUUID(),name='Google მომხმარებელი #'+identity.id.slice(0,6);
+   await db.prepare('INSERT OR IGNORE INTO chat_conversations(id,token_hash,name,created_at,updated_at,auth_user_id) VALUES(?,?,?,?,?,?)').bind(id,'account-owned',name,now,now,identity.id).run();
+   const owned=await db.prepare('SELECT id,name FROM chat_conversations WHERE auth_user_id=?').bind(identity.id).first();return json({id:owned.id,name:owned.name,authenticated:true});
+  }
   const id=crypto.randomUUID(),token=crypto.randomUUID()+crypto.randomUUID(),name=String(data.name||'სტუმარი').trim().slice(0,40)||'სტუმარი';
   await db.prepare('INSERT INTO chat_conversations(id,token_hash,name,created_at,updated_at) VALUES(?,?,?,?,?)').bind(id,await hash(token),name,now,now).run();return json({id,token,name});
  }
@@ -19,7 +32,7 @@ async function api(request,env){
  }
  const match=path.match(/^\/api\/chat\/([a-z0-9-]{36})\/(messages|read)$/);if(!match)return json({error:'Not found'},404);
  const id=match[1],action=match[2],conv=await db.prepare('SELECT * FROM chat_conversations WHERE id=?').bind(id).first();
- if(!conv||(!admin&&conv.token_hash!==await hash(request.headers.get('x-chat-token')||'')))return json({error:'მიმოწერა მიუწვდომელია.'},403);
+ if(!conv||(!admin&&(conv.auth_user_id?identity?.id!==conv.auth_user_id:conv.token_hash!==await hash(request.headers.get('x-chat-token')||''))))return json({error:'მიმოწერა მიუწვდომელია.'},403);
  if(action==='read'&&request.method==='POST'){
   if(!admin)return json({error:'Forbidden'},403);const last=Number(data.lastId)||0;await db.prepare('UPDATE chat_conversations SET last_admin_read=MAX(last_admin_read,?) WHERE id=?').bind(last,id).run();return json({ok:true});
  }
